@@ -1,0 +1,64 @@
+Section,Field,Value
+Sprint Information,Sprint Name,Atlobha Car Pricing
+Sprint Information,Project,SA
+Sprint Information,Epic,SA-29
+Sprint Information,Total Stories,10 (1 blocked)
+Sprint Information,Total Test Cases,185
+Sprint Information,QA Lead,Eslam Mamdouh
+Sprint Information,Status,In Progress
+Sprint Information,Generated Date,2026-02-02
+
+Test Coverage Summary,Phase 1 - Admin Setup,57 test cases
+Test Coverage Summary,Phase 2 - Customer Orders,31 test cases
+Test Coverage Summary,Phase 3 - Store Operations,20 test cases
+Test Coverage Summary,Phase 4 - Order Completion,50 test cases
+Test Coverage Summary,Phase 5 - Dashboard Views,27 test cases
+
+By Priority,P0 - Critical,76 cases (SA-2345 SA-2357 SA-2348)
+By Priority,P1 - High,25 cases (SA-2351)
+By Priority,P2 - Medium,57 cases (SA-2333 SA-2336 SA-2339 SA-2342)
+By Priority,P3 - Low,27 cases (SA-2361 SA-2364)
+
+Story ID,Story Title,Priority,Phase,Component,Estimated Test Cases
+SA-2333,Create Car Pricing Section,P2,Phase 1 - Admin Setup,"Dashboard, API, DB",10
+SA-2336,Assign Car Brands to Section,P2,Phase 1 - Admin Setup,"Dashboard, API, App",12
+SA-2339,Assign Stores to Section,P2,Phase 1 - Admin Setup,"Dashboard, API",14
+SA-2342,Create Trims & Specs,P2,Phase 1 - Admin Setup,"Dashboard, API, App",21
+SA-2345,Create Car Pricing Order,P0,Phase 2 - Customer Order,"Mobile App, API, Payment",31
+SA-2357,Price Car Pricing Order (Store),P0,Phase 3 - Store Response,"Store Dashboard, API",20
+SA-2348,Confirm Car Pricing Order,P0,Phase 4 - Order Completion,"Mobile App, Dashboard, Payment",25
+SA-2351,Refund Car Pricing Order,P1,Phase 4 - Order Completion,"Mobile App, Dashboard, Payment",25
+SA-2361,List Pricing Orders,P3,Phase 5 - Dashboard Views,"Admin Dashboard, Store Dashboard, API",12
+SA-2364,View Pricing Order Details,P3,Phase 5 - Dashboard Views,"Admin Dashboard, Store Dashboard, API",15
+SA-2354,Reorder Pricing Car Order,BLOCKED,N/A,N/A,0
+
+Test Environment,Component,Environment,Details
+Test Environment,Mobile App (iOS),Staging,TestFlight build
+Test Environment,Mobile App (Android),Staging,Internal track APK
+Test Environment,Admin Dashboard,Staging,Staging dashboard URL
+Test Environment,Store Dashboard,Staging,Staging store portal URL
+Test Environment,Backend APIs,Staging,Staging API gateway
+Test Environment,Database,Staging DB,"app_sections, pricing_orders, offers tables"
+Test Environment,Payment Gateway,Sandbox,"Credit/Debit, Apple Pay, Tabby, Tamara, MisPay"
+Test Environment,Notification Service,Staging,Push + SMS + Email
+
+Risk,Impact,Mitigation
+SA-2354 (Reorder) has no AC,Cannot test reorder flow,Escalate to PO for story definition
+Payment sandbox instability,Blocks checkout testing,Prepare mock payment fallback
+Race condition on offer confirm/withdraw,Data inconsistency,Test concurrent scenarios explicitly
+Store subscription expiry mid-order,Undefined behavior,Raise question to PO
+Refund + Confirm conflict,User could try both,Verify mutual exclusion logic
+
+Entry Criteria,Status
+All Phase 1 stories deployed to staging,Pending
+Staging environment stable with test data,Pending
+Payment sandbox credentials configured,Pending
+Test accounts created (Admin Store Customer),Pending
+
+Exit Criteria,Status
+All P0 test cases pass (100%),Pending
+All P1 test cases pass (100%),Pending
+P2/P3 test cases pass (>95%),Pending
+No open Critical or High severity bugs,Pending
+All Medium bugs triaged and accepted by PO,Pending
+Regression suite passes,Pending

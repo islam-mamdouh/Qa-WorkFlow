@@ -1,0 +1,33 @@
+Story ID,Title,Priority,Phase,INVEST Pass,Issues Found,Issue Severity,Status,Test Cases,Dependencies,Notes
+SA-2333,Create New Section for Atlobha Car Pricing,P2,Phase 1 - Admin Setup,Pass,0,-,Ready for Testing,10,None,Prerequisite for all other stories
+SA-2336,Assign Car Brands to Car Pricing Section,P2,Phase 1 - Admin Setup,Pass,0,-,Ready for Testing,12,SA-2333,Depends on section existing
+SA-2339,Assign Stores to Car Pricing Section,P2,Phase 1 - Admin Setup,Pass,0,-,Ready for Testing,14,SA-2333,Store subscription model needs verification
+SA-2342,Create Trims with Localized Specifications,P2,Phase 1 - Admin Setup,Pass,0,-,Ready for Testing,21,SA-2333 SA-2336,Bilingual AR/EN spec management
+SA-2345,Create Car Pricing Order,P0,Phase 2 - Customer Order,Pass,0,-,Ready for Testing,31,Phase 1 complete,Core flow - 6 payment methods + promo + wallet
+SA-2357,Price Car Pricing Order (Store Side),P0,Phase 3 - Store Response,Pass,0,-,Ready for Testing,20,SA-2345,Store offer submission and versioning
+SA-2348,Confirm Car Pricing Order,P0,Phase 4 - Order Completion,Pass,0,-,Ready for Testing,25,SA-2357,Confirmation fee = X% of offer price
+SA-2351,Refund Car Pricing Order,P1,Phase 4 - Order Completion,Pass,0,-,Ready for Testing,25,SA-2345,Eligibility: <3 offers after configurable deadline
+SA-2361,List Pricing Orders (Admin & Store),P3,Phase 5 - Dashboard Views,Pass,0,-,Ready for Testing,12,Orders must exist,Role-based filtering (admin sees all / store sees assigned)
+SA-2364,View Pricing Order Details (Admin & Store),P3,Phase 5 - Dashboard Views,Pass,0,-,Ready for Testing,15,Orders must exist,Store cannot see competitor offers
+SA-2354,Reorder Pricing Car Order,BLOCKED,N/A,Fail,1,Critical,BLOCKED - No AC,0,Unknown,No description or acceptance criteria defined - escalate to PO
+
+--- SPRINT SUMMARY ---,,,,,,,,,,
+Total Stories,10 testable + 1 blocked,,,,,,,,
+Total Test Cases,185,,,,,,,,
+Blocked Stories,1 (SA-2354),,,,,,,,
+Stories Ready,10,,,,,,,,
+
+--- DEPENDENCY CHAIN ---,,,,,,,,,,
+Phase 1 (Admin Setup),SA-2333 -> SA-2336 -> SA-2339 -> SA-2342,,,,,,,,
+Phase 2 (Customer),SA-2345 (depends on Phase 1),,,,,,,,
+Phase 3 (Store),SA-2357 (depends on SA-2345),,,,,,,,
+Phase 4 (Completion),SA-2348 (depends on SA-2357) / SA-2351 (depends on SA-2345),,,,,,,,
+Phase 5 (Views),SA-2361 SA-2364 (depend on orders existing),,,,,,,,
+
+--- TEST TYPE DISTRIBUTION ---,,,,,,,,,,
+Functional (Happy Path),~80 cases,,,,,,,,
+Negative / Edge Cases,~40 cases,,,,,,,,
+API / Backend,~25 cases,,,,,,,,
+Localization (AR/EN),~10 cases,,,,,,,,
+Permission / Role-Based,~15 cases,,,,,,,,
+Payment Integration,~15 cases,,,,,,,,

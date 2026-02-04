@@ -1,0 +1,20 @@
+Bug ID,Severity,Component,Title,Description,Status,Found Date,User Story,Test Case,Steps to Reproduce,Expected Result,Actual Result,Assigned To,Environment,Platform,Screenshot/Video
+,,,,,,,,,,,,,,
+,,,--- NO BUGS REPORTED YET ---,,,,,,,,,,,
+,,,,,,,,,,,,,,
+,,,Bug tracking will populate as test execution progresses,,,,,,,,,,,
+,,,,,,,,,,,,,,
+--- TEMPLATE FOR NEW BUGS ---,,,,,,,,,,,,,,
+BUG-XXXX,Critical/High/Medium/Low,Web App/Mobile App/API/Dashboard/Store Dashboard,[Short descriptive title],[Detailed description of the bug],Open/In Progress/Fixed/Closed,YYYY-MM-DD,SA-XXXX,TC-XXXX-XXX,[Step-by-step reproduction],[What should happen],[What actually happens],Dev Team,Staging,iOS/Android/Web/Dashboard,Link
+
+--- SEVERITY GUIDE ---,,,,,,,,,,,,,,
+,Critical,,"Blocks core flow (order creation, payment, confirmation)",,,,,,,,,,
+,High,,"Major feature broken (refund, offer submission, notifications)",,,,,,,,,,
+,Medium,,"Non-blocking issue (UI mismatch, localization error)",,,,,,,,,,
+,Low,,"Cosmetic or minor (font size, spacing, tooltip)",,,,,,,,,,
+
+--- EXPECTED BUG AREAS (from Risk Register) ---,,,,,,,,,,,,,,
+,High,Payment Gateway,Payment sandbox failures during checkout,,Anticipated,,,SA-2345,,,,,,
+,High,API,Race condition on offer confirm/withdraw,,Anticipated,,,SA-2357/SA-2348,,,,,,
+,Medium,Mobile App,Refund + Confirm conflict - mutual exclusion,,Anticipated,,,SA-2351/SA-2348,,,,,,
+,Medium,Integration,Store subscription expiry mid-order,,Anticipated,,,SA-2339,,,,,,
